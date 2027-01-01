@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0a0a0c" />
+<link rel="icon" href="data:," />
+<title>366-Day Savings Tracker · ৩৬৬ দিনের সঞ্চয় ট্র্যাকার</title>
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --panel:#131316;
+    --panel-2:#17171b;
+    --panel-3:#1d1d22;
+    --border:#26262d;
+    --border-soft:#1e1e24;
+    --text:#f4f4f5;
+    --muted:#a1a1aa;
+    --faint:#71717a;
+    --accent:#34d399;
+    --accent-deep:#059669;
+    --accent-tint:rgba(52,211,153,.13);
+    --amber:#fbbf24;
+    --danger:#f87171;
+    --danger-tint:rgba(248,113,113,.12);
+    --radius:16px;
+    --header-h:57px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Hind Siliguri","Noto Sans",sans-serif;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    line-height:1.45;
+  }
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer;user-select:none;-webkit-user-select:none}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Sticky header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,10,12,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border-soft);
+    padding-top:env(safe-area-inset-top,0px);
+  }
+  .header-in{
+    max-width:920px;margin:0 auto;padding:10px 16px;min-height:var(--header-h);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0;user-select:none;-webkit-user-select:none}
+  .brand-mark{
+    width:36px;height:36px;flex:0 0 36px;border-radius:11px;
+    background:linear-gradient(145deg,#065f46,#059669 55%,#34d399);
+    display:grid;place-items:center;font-weight:800;font-size:17px;color:#ecfdf5;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand-text{min-width:0}
+  .brand-title{font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lang-switch{
+    display:flex;flex:0 0 auto;background:var(--panel-3);border:1px solid var(--border);
+    border-radius:999px;padding:3px;gap:2px;
+  }
+  .lang-switch button{
+    border:0;background:transparent;color:var(--muted);border-radius:999px;
+    min-height:38px;padding:0 12px;font-size:13px;font-weight:600;white-space:nowrap;
+    transition:background .18s,color .18s;
+  }
+  .lang-switch button[aria-pressed="true"]{background:var(--text);color:#0a0a0c}
+
+  /* ---------- Hero dashboard ---------- */
+  .hero{
+    margin-top:18px;background:linear-gradient(160deg,var(--panel-2),var(--panel) 60%);
+    border:1px solid var(--border);border-radius:22px;padding:22px;
+    display:flex;gap:24px;align-items:center;
+  }
+  .ring-box{position:relative;width:152px;height:152px;flex:0 0 152px;user-select:none;-webkit-user-select:none}
+  .ring-box svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring-track{fill:none;stroke:#232329;stroke-width:11}
+  .ring-fill{
+    fill:none;stroke:url(#ringGrad);stroke-width:11;stroke-linecap:round;
+    transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1);
+  }
+  .ring-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;
+  }
+  .ring-pct{font-size:31px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .ring-cap{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.35}
+  .ring-cap .alt{display:block;color:var(--faint);margin-top:2px}
+  .hero-main{flex:1;min-width:0}
+  .hero-label{font-size:13px;color:var(--muted);font-weight:600}
+  .hero-label .alt{color:var(--faint);font-weight:500}
+  .hero-total{
+    font-size:clamp(36px,7vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.08;
+    font-variant-numeric:tabular-nums;margin:2px 0 0;overflow-wrap:anywhere;
+  }
+  .hero-total .alt{display:block;font-size:17px;font-weight:600;color:var(--accent);letter-spacing:0;margin-top:2px}
+  .hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .stat{background:rgba(255,255,255,.028);border:1px solid var(--border-soft);border-radius:14px;padding:11px 13px;min-width:0}
+  .stat-label{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.35}
+  .stat-label .alt{display:block;color:var(--faint);font-weight:500}
+  .stat-value{font-size:18px;font-weight:750;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .stat-value .alt{display:block;font-size:13px;color:var(--muted);font-weight:600}
+  .milestone{margin-top:14px;font-size:13px;color:var(--muted)}
+  .milestone strong{color:var(--amber);font-weight:700}
+  .milestone .alt{color:var(--faint)}
+
+  /* ---------- Quick actions ---------- */
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .quick button{
+    border-radius:18px;padding:15px 16px;min-height:64px;text-align:left;border:1px solid var(--border);
+    transition:transform .12s,background .18s,border-color .18s;
+  }
+  .quick button:active{transform:scale(.985)}
+  .quick .q-title{display:block;font-size:16px;font-weight:750;line-height:1.3}
+  .quick .q-title .alt{display:block;font-size:13.5px;font-weight:600;opacity:.75}
+  .quick .q-sub{display:block;font-size:12.5px;margin-top:3px;opacity:.8;font-variant-numeric:tabular-nums}
+  #btnNext{background:linear-gradient(145deg,#047857,#059669);border-color:#065f46;color:#ecfdf5}
+  #btnNext:disabled{background:var(--panel-3);border-color:var(--border);color:var(--faint);cursor:default}
+  #btnToday{background:var(--panel-2);color:var(--text)}
+  #btnToday .q-sub{color:var(--muted);opacity:1}
+  #btnToday.is-done{border-color:rgba(52,211,153,.45);background:var(--accent-tint)}
+
+  /* ---------- Sections ---------- */
+  section.block{
+    margin-top:14px;background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:6px 18px;
+  }
+  .section-head{
+    width:100%;background:none;border:0;color:var(--text);min-height:56px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;text-align:left;
+  }
+  .section-title{font-size:16.5px;font-weight:750}
+  .section-title .alt{display:block;font-size:13px;color:var(--muted);font-weight:600}
+  .chev{
+    width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--panel-3);border:1px solid var(--border);
+    display:grid;place-items:center;transition:transform .25s;color:var(--muted);
+  }
+  .chev svg{width:16px;height:16px}
+  .open .chev{transform:rotate(180deg)}
+  .collapse{display:none;padding-bottom:16px}
+  .open .collapse{display:block}
+
+  /* Monthly rows */
+  .month-row{display:grid;grid-template-columns:118px 1fr auto;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--border-soft)}
+  .month-row:first-child{border-top:0}
+  .month-name{font-size:14px;font-weight:650;line-height:1.3}
+  .month-name .alt{display:block;font-size:12.5px;color:var(--muted);font-weight:550}
+  .month-days{font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .bar{height:6px;border-radius:999px;background:#232329;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent-deep),var(--accent));transition:width .55s cubic-bezier(.22,1,.36,1)}
+  .month-amt{font-size:13.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .month-amt .of{color:var(--faint);font-weight:550}
+  .month-amt .alt{display:block;font-size:12px;color:var(--muted);font-weight:600}
+  .month-row.full .month-name{color:var(--accent)}
+
+  /* ---------- Controls ---------- */
+  .controls{margin-top:22px}
+  .controls h2{font-size:19px;margin:0;letter-spacing:-.01em}
+  .controls h2 .alt{color:var(--muted);font-size:15px;font-weight:650}
+  .controls .hint{color:var(--muted);font-size:13px;margin:4px 0 0}
+  .filter-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:stretch}
+  .segmented{display:flex;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:3px;gap:2px;flex:1 1 300px}
+  .segmented button{
+    flex:1;border:0;background:transparent;color:var(--muted);border-radius:11px;min-height:44px;
+    padding:5px 8px;font-size:13.5px;font-weight:650;line-height:1.25;transition:background .18s,color .18s;
+  }
+  .segmented button .alt{display:block;font-size:11.5px;font-weight:550;opacity:.75}
+  .segmented button .count{font-variant-numeric:tabular-nums;opacity:.7;font-weight:600}
+  .segmented button[aria-pressed="true"]{background:var(--panel-3);color:var(--text);box-shadow:inset 0 0 0 1px var(--border)}
+  .select-wrap{position:relative;flex:1 1 170px}
+  .select-wrap select{
+    width:100%;height:100%;min-height:52px;appearance:none;-webkit-appearance:none;
+    background:var(--panel);border:1px solid var(--border);border-radius:14px;
+    padding:0 38px 0 14px;font-size:14.5px;font-weight:600;cursor:pointer;
+  }
+  .select-wrap::after{
+    content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;pointer-events:none;
+    border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);
+  }
+  .search-wrap{position:relative;margin-top:10px}
+  .search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--faint);pointer-events:none}
+  .search-wrap input{
+    width:100%;min-height:52px;background:var(--panel);border:1px solid var(--border);border-radius:14px;
+    padding:0 46px 0 42px;font-size:15.5px;
+  }
+  .search-wrap input::placeholder{color:var(--faint)}
+  .search-clear{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;
+    background:transparent;color:var(--muted);display:none;place-items:center;font-size:17px;
+  }
+  .search-clear.show{display:grid}
+  .showing{color:var(--faint);font-size:12.5px;margin:12px 2px 0;font-variant-numeric:tabular-nums}
+
+  /* ---------- Day grid ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px;
+  }
+  .day{
+    position:relative;background:var(--panel);border:1px solid var(--border-soft);border-radius:16px;
+    min-height:96px;padding:11px 12px;text-align:left;color:var(--text);
+    display:flex;flex-direction:column;gap:1px;
+    transition:background .18s,border-color .18s,transform .1s;
+  }
+  .day:active{transform:scale(.97)}
+  .day .d-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+  .day .d-label{font-size:12px;font-weight:650;color:var(--muted);line-height:1.3;font-variant-numeric:tabular-nums}
+  .day .d-label .alt{display:block;font-size:11px;color:var(--faint);font-weight:550}
+  .day .check{
+    width:23px;height:23px;flex:0 0 23px;border-radius:50%;border:1.8px solid #3a3a42;
+    display:grid;place-items:center;color:transparent;transition:background .18s,border-color .18s,color .18s;
+  }
+  .day .check svg{width:13px;height:13px}
+  .day .d-amt{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:auto;font-variant-numeric:tabular-nums;line-height:1.2}
+  .day .d-amt .alt{display:block;font-size:12px;font-weight:650;color:var(--muted);letter-spacing:0}
+  .day .d-month{font-size:11px;color:var(--faint);font-weight:550}
+  .day.done{background:var(--accent-tint);border-color:rgba(52,211,153,.42)}
+  .day.done .check{background:var(--accent);border-color:var(--accent);color:#052e22}
+  .day.done .d-amt{color:var(--accent)}
+  .day.done .d-amt .alt{color:rgba(52,211,153,.75)}
+  .day.today{border-color:rgba(251,191,36,.55)}
+  .day .today-dot{
+    position:absolute;top:-6px;right:10px;background:var(--amber);color:#451a03;
+    font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;letter-spacing:.02em;
+  }
+  .day.hidden{display:none}
+  .empty{
+    display:none;text-align:center;color:var(--muted);padding:44px 20px;border:1px dashed var(--border);
+    border-radius:18px;margin-top:10px;font-size:14.5px;
+  }
+  .empty.show{display:block}
+  .empty .alt{display:block;color:var(--faint);margin-top:3px;font-size:13.5px}
+
+  /* ---------- Backup ---------- */
+  .backup{margin:26px 0 8px;background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:18px}
+  .backup h2{font-size:16.5px;margin:0}
+  .backup h2 .alt{display:block;font-size:13px;color:var(--muted);font-weight:600}
+  .backup p{color:var(--muted);font-size:13px;margin:6px 0 0}
+  .backup-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+  .backup-row button{
+    min-height:52px;border-radius:14px;border:1px solid var(--border);background:var(--panel-2);
+    font-size:14px;font-weight:700;padding:8px 10px;line-height:1.3;transition:background .18s,transform .1s;
+  }
+  .backup-row button:active{transform:scale(.98)}
+  .backup-row button .alt{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+  .backup-row button.danger{color:var(--danger);border-color:rgba(248,113,113,.35);background:var(--danger-tint)}
+  .backup-row button.danger .alt{color:rgba(248,113,113,.75)}
+  footer{color:var(--faint);font-size:12.5px;text-align:center;padding:18px 16px 30px;font-variant-numeric:tabular-nums}
+  footer .alt{display:block;margin-top:2px}
+
+  /* ---------- Modal & toast ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.66);
+    display:none;align-items:flex-end;justify-content:center;
+    padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .overlay.show{display:flex}
+  .modal{
+    width:100%;max-width:440px;background:var(--panel-2);border:1px solid var(--border);
+    border-radius:22px;padding:22px;animation:rise .25s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .modal h3{margin:0;font-size:18px}
+  .modal h3 .alt{display:block;font-size:14px;color:var(--muted);font-weight:650;margin-top:2px}
+  .modal p{color:var(--muted);font-size:14px;margin:10px 0 0}
+  .modal p .alt{display:block;color:var(--faint);margin-top:4px}
+  .modal-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .modal-row button{min-height:52px;border-radius:14px;font-size:15px;font-weight:750;border:1px solid var(--border);background:var(--panel-3);color:var(--text);line-height:1.3;padding:8px}
+  .modal-row button .alt{display:block;font-size:12.5px;font-weight:600;opacity:.7}
+  .modal-row button.confirm-danger{background:#dc2626;border-color:#b91c1c;color:#fff}
+  .toast{
+    position:fixed;left:50%;z-index:110;transform:translate(-50%,16px);
+    bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 12px),calc(var(--bottom-padding,0px) + 12px));
+    width:max-content;max-width:calc(100vw - 32px);
+    background:#fafafa;color:#0a0a0c;border-radius:999px;padding:8px 8px 8px 18px;
+    display:flex;align-items:center;gap:12px;font-size:14px;font-weight:650;
+    box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast .t-msg{font-variant-numeric:tabular-nums}
+  .toast button{
+    border:0;background:#0a0a0c;color:#fafafa;border-radius:999px;min-height:38px;padding:0 16px;
+    font-size:13.5px;font-weight:750;display:none;
+  }
+  .toast button.show{display:block}
+
+  @media (max-width:640px){
+    .hero{flex-direction:column;text-align:center;padding:20px 16px;gap:16px}
+    .ring-box{width:140px;height:140px;flex-basis:140px}
+    .hero-main{width:100%}
+    .hero-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+    .stat{padding:10px 8px}
+    .stat-value{font-size:15.5px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+    .day{min-height:92px;padding:10px}
+    .day .d-amt{font-size:16.5px}
+    .month-row{grid-template-columns:92px 1fr auto;gap:10px}
+    .backup-row{grid-template-columns:1fr 1fr}
+    .backup-row button.danger{grid-column:1/-1}
+    .brand-sub{display:none}
+    .lang-switch button{padding:0 10px;font-size:12.5px}
+  }
+  @media (max-width:380px){
+    .hero-grid{grid-template-columns:1fr 1fr}
+    .hero-grid .stat:last-child{grid-column:1/-1}
+    .quick{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">৳</div>
+      <div class="brand-text">
+        <div class="brand-title" id="brandTitle">366-Day Savings</div>
+        <div class="brand-sub" id="brandSub">৩৬৬ দিনের সঞ্চয় ট্র্যাকার</div>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language / ভাষা">
+      <button type="button" data-lang="both" aria-pressed="true">EN + বাং</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero dashboard -->
+  <div class="hero">
+    <div class="ring-box" role="img" id="ringBox" aria-label="0% complete">
+      <svg viewBox="0 0 152 152" aria-hidden="true">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#059669"/>
+            <stop offset="100%" stop-color="#34d399"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="76" cy="76" r="66"/>
+        <circle class="ring-fill" id="ringFill" cx="76" cy="76" r="66"/>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-pct" id="ringPct">0%</div>
+        <div class="ring-cap" id="ringCap"></div>
+      </div>
+    </div>
+    <div class="hero-main">
+      <div class="hero-label" id="totalLabel"></div>
+      <div class="hero-total" id="totalSaved">৳0</div>
+      <div class="hero-grid">
+        <div class="stat">
+          <div class="stat-label" id="remainingLabel"></div>
+          <div class="stat-value" id="remainingVal"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" id="daysLabel"></div>
+          <div class="stat-value" id="daysVal"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" id="targetLabel"></div>
+          <div class="stat-value" id="targetVal"></div>
+        </div>
+      </div>
+      <div class="milestone" id="milestone"></div>
+    </div>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="quick">
+    <button type="button" id="btnNext"></button>
+    <button type="button" id="btnToday"></button>
+  </div>
+
+  <!-- Monthly breakdown -->
+  <section class="block" id="monthlyBlock">
+    <button type="button" class="section-head" id="monthlyToggle" aria-expanded="false" aria-controls="monthlyBody">
+      <span class="section-title" id="monthlyTitle"></span>
+      <span class="chev" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </span>
+    </button>
+    <div class="collapse" id="monthlyBody"></div>
+  </section>
+
+  <!-- Controls -->
+  <div class="controls">
+    <h2 id="gridTitle"></h2>
+    <p class="hint" id="gridHint"></p>
+    <div class="filter-row">
+      <div class="segmented" role="group" id="statusFilter" aria-label="Filter by status"></div>
+      <div class="select-wrap">
+        <select id="monthFilter" aria-label="Filter by month"></select>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="searchInput" inputmode="numeric" autocomplete="off" />
+      <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+    </div>
+    <p class="showing" id="showingLine"></p>
+  </div>
+
+  <!-- Day grid -->
+  <div class="grid" id="dayGrid"></div>
+  <div class="empty" id="emptyState"></div>
+
+  <!-- Backup -->
+  <div class="backup">
+    <h2 id="backupTitle"></h2>
+    <p id="backupHint"></p>
+    <div class="backup-row">
+      <button type="button" id="btnExport"></button>
+      <button type="button" id="btnImport"></button>
+      <button type="button" id="btnReset" class="danger"></button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden />
+  </div>
+
+  <footer id="footerLine"></footer>
+</main>
+
+<!-- Reset confirmation modal -->
+<div class="overlay" id="resetOverlay" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal">
+    <h3 id="resetTitle"></h3>
+    <p id="resetBody"></p>
+    <div class="modal-row">
+      <button type="button" id="resetCancel"></button>
+      <button type="button" id="resetConfirm" class="confirm-danger"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="t-msg" id="toastMsg"></span>
+  <button type="button" id="toastUndo"></button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TOTAL_DAYS = 366;
+  var TOTAL_TARGET = 67161; /* 1 + 2 + ... + 366 */
+  var STORE_DONE = "savings366.completed.v1";
+  var STORE_LANG = "savings366.lang.v1";
+
+  var MONTHS = [
+    {en:"January",   bn:"জানুয়ারি",   shortEn:"Jan", shortBn:"জানু",   days:31},
+    {en:"February",  bn:"ফেব্রুয়ারি", shortEn:"Feb", shortBn:"ফেব্রু", days:29},
+    {en:"March",     bn:"মার্চ",       shortEn:"Mar", shortBn:"মার্চ",  days:31},
+    {en:"April",     bn:"এপ্রিল",      shortEn:"Apr", shortBn:"এপ্রিল", days:30},
+    {en:"May",       bn:"মে",          shortEn:"May", shortBn:"মে",     days:31},
+    {en:"June",      bn:"জুন",         shortEn:"Jun", shortBn:"জুন",    days:30},
+    {en:"July",      bn:"জুলাই",       shortEn:"Jul", shortBn:"জুলাই",  days:31},
+    {en:"August",    bn:"আগস্ট",       shortEn:"Aug", shortBn:"আগস্ট",  days:31},
+    {en:"September", bn:"সেপ্টেম্বর",  shortEn:"Sep", shortBn:"সেপ্টে", days:30},
+    {en:"October",   bn:"অক্টোবর",     shortEn:"Oct", shortBn:"অক্টো",  days:31},
+    {en:"November",  bn:"নভেম্বর",     shortEn:"Nov", shortBn:"নভে",    days:30},
+    {en:"December",  bn:"ডিসেম্বর",    shortEn:"Dec", shortBn:"ডিসে",   days:31}
+  ];
+
+  /* Month ranges in day numbers: [{start, end, target}] */
+  var RANGES = [];
+  (function(){
+    var start = 1;
+    MONTHS.forEach(function(m){
+      var end = start + m.days - 1, target = 0, d;
+      for (d = start; d <= end; d++) target += d;
+      RANGES.push({start:start, end:end, target:target});
+      start = end + 1;
+    });
+  })();
+
+  function monthOfDay(day){
+    for (var i = 0; i < RANGES.length; i++){
+      if (day >= RANGES[i].start && day <= RANGES[i].end) return i;
+    }
+    return 11;
+  }
+
+  /* ---------- State ---------- */
+  var completed = new Set();
+  var lang = "both";            /* "both" | "en" | "bn" */
+  var statusFilter = "all";     /* "all" | "pending" | "done" */
+  var monthFilter = -1;         /* -1 = all months */
+  var searchText = "";
+
+  function storageGet(key){
+    try { return window.localStorage.getItem(key); } catch(e){ return null; }
+  }
+  function storageSet(key, value){
+    try { window.localStorage.setItem(key, value); } catch(e){ /* storage unavailable: keep in-memory */ }
+  }
+
+  function loadState(){
+    var savedLang = storageGet(STORE_LANG);
+    if (savedLang === "both" || savedLang === "en" || savedLang === "bn") lang = savedLang;
+    try {
+      var raw = storageGet(STORE_DONE);
+      if (raw){
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)){
+          arr.forEach(function(d){
+            d = parseInt(d, 10);
+            if (d >= 1 && d <= TOTAL_DAYS) completed.add(d);
+          });
+        }
+      }
+    } catch(e){ /* corrupted save: start fresh */ }
+  }
+  function saveState(){
+    storageSet(STORE_DONE, JSON.stringify(Array.from(completed).sort(function(a,b){return a-b;})));
+    storageSet(STORE_LANG, lang);
+  }
+
+  /* ---------- Number / language helpers ---------- */
+  var BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+  function toBn(str){
+    return String(str).replace(/[0-9]/g, function(c){ return BN_DIGITS[+c]; });
+  }
+  function fromBn(str){
+    return String(str).replace(/[০-৯]/g, function(c){ return String(BN_DIGITS.indexOf(c)); });
+  }
+  function grouped(n){
+    return n.toLocaleString("en-IN");
+  }
+  /* Plain number in the active numeral system (both → English; Bangla shown via alt) */
+  function num(n){
+    return lang === "bn" ? toBn(grouped(n)) : grouped(n);
+  }
+  function numBn(n){ return toBn(grouped(n)); }
+  /* Money: ৳1,234 / ১,২৩৪ টাকা / both stacked via .alt */
+  function money(n){
+    if (lang === "en") return "৳" + grouped(n);
+    if (lang === "bn") return numBn(n) + " টাকা";
+    return "৳" + grouped(n) + '<span class="alt">' + numBn(n) + " টাকা</span>";
+  }
+  function moneyPlain(n){
+    if (lang === "bn") return numBn(n) + " টাকা";
+    if (lang === "both") return "৳" + grouped(n) + " · " + numBn(n) + " টাকা";
+    return "৳" + grouped(n);
+  }
+  /* Bilingual label HTML: primary + .alt secondary in "both" mode */
+  function bi(en, bn){
+    if (lang === "en") return en;
+    if (lang === "bn") return bn;
+    return en + '<span class="alt">' + bn + "</span>";
+  }
+  function biInline(en, bn){
+    if (lang === "en") return en;
+    if (lang === "bn") return bn;
+    return en + ' <span class="alt">· ' + bn + "</span>";
+  }
+  function dayLabel(d){
+    if (lang === "en") return "Day " + d;
+    if (lang === "bn") return "দিন " + toBn(d);
+    return "Day " + d + '<span class="alt">দিন ' + toBn(d) + "</span>";
+  }
+  function dayLabelPlain(d){
+    if (lang === "bn") return "দিন " + toBn(d);
+    if (lang === "both") return "Day " + d + " · দিন " + toBn(d);
+    return "Day " + d;
+  }
+
+  /* ---------- DOM refs ---------- */
+  function $(id){ return document.getElementById(id); }
+  var els = {
+    brandTitle:$("brandTitle"), brandSub:$("brandSub"),
+    ringFill:$("ringFill"), ringPct:$("ringPct"), ringCap:$("ringCap"), ringBox:$("ringBox"),
+    totalLabel:$("totalLabel"), totalSaved:$("totalSaved"),
+    remainingLabel:$("remainingLabel"), remainingVal:$("remainingVal"),
+    daysLabel:$("daysLabel"), daysVal:$("daysVal"),
+    targetLabel:$("targetLabel"), targetVal:$("targetVal"),
+    milestone:$("milestone"),
+    btnNext:$("btnNext"), btnToday:$("btnToday"),
+    monthlyBlock:$("monthlyBlock"), monthlyToggle:$("monthlyToggle"),
+    monthlyTitle:$("monthlyTitle"), monthlyBody:$("monthlyBody"),
+    gridTitle:$("gridTitle"), gridHint:$("gridHint"),
+    statusFilter:$("statusFilter"), monthFilter:$("monthFilter"),
+    searchInput:$("searchInput"), searchClear:$("searchClear"),
+    showingLine:$("showingLine"), dayGrid:$("dayGrid"), emptyState:$("emptyState"),
+    backupTitle:$("backupTitle"), backupHint:$("backupHint"),
+    btnExport:$("btnExport"), btnImport:$("btnImport"), btnReset:$("btnReset"),
+    importFile:$("importFile"), footerLine:$("footerLine"),
+    resetOverlay:$("resetOverlay"), resetTitle:$("resetTitle"), resetBody:$("resetBody"),
+    resetCancel:$("resetCancel"), resetConfirm:$("resetConfirm"),
+    toast:$("toast"), toastMsg:$("toastMsg"), toastUndo:$("toastUndo")
+  };
+
+  /* ---------- Today ---------- */
+  function todayDayNumber(){
+    var now = new Date();
+    var start = new Date(now.getFullYear(), 0, 0);
+    var diff = now - start;
+    var day = Math.floor(diff / 86400000);
+    if (day < 1) day = 1;
+    if (day > TOTAL_DAYS) day = TOTAL_DAYS;
+    return day;
+  }
+  var TODAY = todayDayNumber();
+
+  /* ---------- Stats ---------- */
+  function stats(){
+    var saved = 0;
+    completed.forEach(function(d){ saved += d; });
+    var next = -1, d;
+    for (d = 1; d <= TOTAL_DAYS; d++){
+      if (!completed.has(d)){ next = d; break; }
+    }
+    return {
+      saved: saved,
+      remaining: TOTAL_TARGET - saved,
+      days: completed.size,
+      pct: TOTAL_TARGET ? (saved / TOTAL_TARGET) * 100 : 0,
+      next: next
+    };
+  }
+
+  /* ---------- Build day cards once ---------- */
+  var cards = {}; /* day -> button */
+  function buildGrid(){
+    var frag = document.createDocumentFragment();
+    var checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    for (var d = 1; d <= TOTAL_DAYS; d++){
+      (function(day){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day";
+        btn.dataset.day = String(day);
+        btn.innerHTML =
+          (day === TODAY ? '<span class="today-dot"></span>' : "") +
+          '<span class="d-top"><span class="d-label"></span>' +
+          '<span class="check">' + checkSvg + "</span></span>" +
+          '<span class="d-amt"></span>' +
+          '<span class="d-month"></span>';
+        btn.addEventListener("click", function(){ toggleDay(day, true); });
+        cards[day] = btn;
+        frag.appendChild(btn);
+      })(d);
+    }
+    els.dayGrid.appendChild(frag);
+  }
+
+  function paintCard(day){
+    var btn = cards[day];
+    var done = completed.has(day);
+    var m = MONTHS[monthOfDay(day)];
+    btn.classList.toggle("done", done);
+    btn.classList.toggle("today", day === TODAY);
+    btn.setAttribute("aria-pressed", done ? "true" : "false");
+    btn.setAttribute("aria-label",
+      dayLabelPlain(day) + ", " + moneyPlain(day) + ", " +
+      (done ? (lang === "bn" ? "সম্পন্ন" : "completed") : (lang === "bn" ? "বাকি" : "pending")));
+    btn.querySelector(".d-label").innerHTML = dayLabel(day);
+    btn.querySelector(".d-amt").innerHTML = money(day);
+    btn.querySelector(".d-month").textContent =
+      lang === "bn" ? m.shortBn : (lang === "both" ? m.shortEn + " · " + m.shortBn : m.shortEn);
+    var dot = btn.querySelector(".today-dot");
+    if (dot) dot.textContent = lang === "bn" ? "আজ" : "TODAY";
+  }
+  function paintAllCards(){
+    for (var d = 1; d <= TOTAL_DAYS; d++) paintCard(d);
+  }
+
+  /* ---------- Filtering ---------- */
+  function applyFilters(){
+    var q = fromBn(searchText.trim()).replace(/[^0-9]/g, "");
+    var visible = 0;
+    for (var d = 1; d <= TOTAL_DAYS; d++){
+      var show = true;
+      if (statusFilter === "done" && !completed.has(d)) show = false;
+      if (statusFilter === "pending" && completed.has(d)) show = false;
+      if (monthFilter >= 0 && monthOfDay(d) !== monthFilter) show = false;
+      if (q && String(d).indexOf(q) === -1) show = false;
+      cards[d].classList.toggle("hidden", !show);
+      if (show) visible++;
+    }
+    els.emptyState.classList.toggle("show", visible === 0);
+    els.emptyState.innerHTML = bi(
+      "No days match these filters.",
+      "এই ফিল্টারে কোনো দিন পাওয়া যায়নি।"
+    );
+    els.showingLine.textContent =
+      lang === "bn"
+        ? toBn(visible) + " / " + toBn(TOTAL_DAYS) + " দিন দেখানো হচ্ছে"
+        : lang === "both"
+          ? "Showing " + visible + " of " + TOTAL_DAYS + " days · " + toBn(visible) + " / " + toBn(TOTAL_DAYS) + " দিন"
+          : "Showing " + visible + " of " + TOTAL_DAYS + " days";
+    els.searchClear.classList.toggle("show", searchText.length > 0);
+  }
+
+  /* ---------- Dashboard ---------- */
+  var RING_R = 66;
+  var RING_C = 2 * Math.PI * RING_R;
+  els.ringFill.style.strokeDasharray = String(RING_C);
+  els.ringFill.style.strokeDashoffset = String(RING_C);
+
+  function paintDashboard(){
+    var s = stats();
+    var pctText = (Math.round(s.pct * 10) / 10).toFixed(s.pct % 1 === 0 ? 0 : 1);
+    els.ringPct.textContent = (lang === "bn" ? toBn(pctText) : pctText) + "%";
+    els.ringFill.style.strokeDashoffset = String(RING_C * (1 - s.pct / 100));
+    els.ringCap.innerHTML = bi("of ৳" + grouped(TOTAL_TARGET) + " target",
+                               toBn(grouped(TOTAL_TARGET)) + " টাকার লক্ষ্যের");
+    els.ringBox.setAttribute("aria-label", pctText + "% complete");
+
+    els.totalLabel.innerHTML = biInline("Total saved", "মোট সঞ্চয়");
+    els.totalSaved.innerHTML = money(s.saved);
+
+    els.remainingLabel.innerHTML = bi("Remaining", "বাকি আছে");
+    els.remainingVal.innerHTML = money(s.remaining);
+    els.daysLabel.innerHTML = bi("Days completed", "সম্পন্ন দিন");
+    els.daysVal.innerHTML = lang === "bn"
+      ? toBn(s.days) + " / " + toBn(TOTAL_DAYS)
+      : s.days + " / " + TOTAL_DAYS +
+        (lang === "both" ? '<span class="alt">' + toBn(s.days) + " / " + toBn(TOTAL_DAYS) + "</span>" : "");
+    els.targetLabel.innerHTML = bi("Total target", "মোট লক্ষ্য");
+    els.targetVal.innerHTML = money(TOTAL_TARGET);
+
+    /* Next milestone line */
+    if (s.saved >= TOTAL_TARGET){
+      els.milestone.innerHTML = "" + biInline(
+        "Challenge complete — all " + TOTAL_DAYS + " days saved!",
+        "চ্যালেঞ্জ সম্পন্ন — সব " + toBn(TOTAL_DAYS) + " দিনের সঞ্চয় হয়ে গেছে!");
+    } else {
+      var marks = [25, 50, 75, 100], mark = 100, i;
+      for (i = 0; i < marks.length; i++){
+        if (s.pct < marks[i]){ mark = marks[i]; break; }
+      }
+      var need = Math.ceil(TOTAL_TARGET * mark / 100) - s.saved;
+      els.milestone.innerHTML =
+        (lang === "bn"
+          ? "<strong>" + toBn(mark) + "%</strong> মাইলফলকে পৌঁছাতে আর <strong>" + numBn(need) + " টাকা</strong>"
+          : "<strong>" + moneyPlain(need) + "</strong> to reach the <strong>" +
+            (lang === "both" ? mark + "% · " + toBn(mark) + "%" : mark + "%") + "</strong> milestone" +
+            (lang === "both" ? ' <span class="alt">· ' + toBn(mark) + "% মাইলফলকে আর " + numBn(need) + " টাকা</span>" : ""));
+    }
+
+    /* Quick actions */
+    if (s.next === -1){
+      els.btnNext.disabled = true;
+      els.btnNext.innerHTML =
+        '<span class="q-title">' + bi("All days saved", "সব দিন সম্পন্ন") + "</span>" +
+        '<span class="q-sub">' + (lang === "bn" ? "অভিনন্দন!" : "Congratulations!") + "</span>";
+    } else {
+      els.btnNext.disabled = false;
+      els.btnNext.innerHTML =
+        '<span class="q-title">' + bi("✓ Mark next saved", "✓ পরের দিনটি সঞ্চয় করুন") + "</span>" +
+        '<span class="q-sub">' + dayLabelPlain(s.next) + " — " + moneyPlain(s.next) + "</span>";
+    }
+    var todayDone = completed.has(TODAY);
+    els.btnToday.classList.toggle("is-done", todayDone);
+    els.btnToday.innerHTML =
+      '<span class="q-title">' + bi(
+        todayDone ? "✓ Today saved" : "Quick mark today",
+        todayDone ? "✓ আজকের সঞ্চয় হয়েছে" : "আজকেরটা সঞ্চয় করুন") + "</span>" +
+      '<span class="q-sub">' + dayLabelPlain(TODAY) + " — " + moneyPlain(TODAY) +
+      (todayDone ? (lang === "bn" ? " · আবার চাপলে বাতিল" : " · tap to undo") : "") + "</span>";
+  }
+
+  /* ---------- Monthly breakdown ---------- */
+  function paintMonthly(){
+    els.monthlyTitle.innerHTML = bi("Monthly breakdown", "মাসভিত্তিক হিসাব");
+    var html = "";
+    MONTHS.forEach(function(m, i){
+      var r = RANGES[i], saved = 0, doneDays = 0, d;
+      for (d = r.start; d <= r.end; d++){
+        if (completed.has(d)){ saved += d; doneDays++; }
+      }
+      var pct = r.target ? (saved / r.target) * 100 : 0;
+      html +=
+        '<div class="month-row' + (saved >= r.target ? " full" : "") + '">' +
+          '<div><div class="month-name">' + bi(m.en, m.bn) + "</div>" +
+          '<div class="month-days">' +
+            (lang === "bn"
+              ? toBn(doneDays) + "/" + toBn(m.days) + " দিন"
+              : doneDays + "/" + m.days + " days" +
+                (lang === "both" ? " · " + toBn(doneDays) + "/" + toBn(m.days) + " দিন" : "")) +
+          "</div></div>" +
+          '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+            Math.round(pct) + '" aria-label="' + m.en + '"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="month-amt">' +
+            (lang === "bn"
+              ? numBn(saved) + ' <span class="of">/ ' + numBn(r.target) + " টাকা</span>"
+              : "৳" + grouped(saved) + ' <span class="of">/ ৳' + grouped(r.target) + "</span>" +
+                (lang === "both" ? '<span class="alt">' + numBn(saved) + " / " + numBn(r.target) + " টাকা</span>" : "")) +
+          "</div>" +
+        "</div>";
+    });
+    els.monthlyBody.innerHTML = html;
+  }
+
+  /* ---------- Static labels ---------- */
+  function paintLabels(){
+    document.documentElement.lang = lang === "bn" ? "bn" : "en";
+    els.brandTitle.textContent = lang === "bn" ? "৩৬৬ দিনের সঞ্চয়" : "366-Day Savings";
+    els.brandSub.textContent = lang === "en" ? "Day 1 = ৳1 … Day 366 = ৳366"
+      : lang === "bn" ? "দিন ১ = ১ টাকা … দিন ৩৬৬ = ৩৬৬ টাকা"
+      : "৩৬৬ দিনের সঞ্চয় ট্র্যাকার";
+    document.querySelectorAll(".lang-switch button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+    });
+
+    els.gridTitle.innerHTML = biInline("All 366 days", "সব ৩৬৬ দিন");
+    els.gridHint.innerHTML = biInline(
+      "Tap a day to mark it saved or pending.",
+      "কোনো দিনে চাপ দিলেই সঞ্চয় হয়েছে / বাকি — বদলে যাবে।");
+    els.searchInput.placeholder =
+      lang === "bn" ? "দিন বা টাকার পরিমাণ খুঁজুন… (যেমন ১২৫)"
+      : lang === "both" ? "Search day / amount… · দিন খুঁজুন (e.g. 125)"
+      : "Search day or amount… (e.g. 125)";
+
+    /* Status segmented control */
+    var s = stats();
+    var opts = [
+      {key:"all",     en:"All",       bn:"সব",       count:TOTAL_DAYS},
+      {key:"pending", en:"Pending",   bn:"বাকি",     count:TOTAL_DAYS - s.days},
+      {key:"done",    en:"Completed", bn:"সম্পন্ন",  count:s.days}
+    ];
+    els.statusFilter.innerHTML = opts.map(function(o){
+      return '<button type="button" data-status="' + o.key + '" aria-pressed="' +
+        (statusFilter === o.key) + '">' + bi(o.en, o.bn) +
+        ' <span class="count">' + (lang === "bn" ? toBn(o.count) : o.count) + "</span></button>";
+    }).join("");
+    els.statusFilter.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click", function(){
+        statusFilter = b.dataset.status;
+        paintLabels();
+        applyFilters();
+      });
+    });
+
+    /* Month select */
+    var monthOpts = '<option value="-1">' +
+      (lang === "bn" ? "সব মাস" : lang === "both" ? "All months · সব মাস" : "All months") + "</option>";
+    MONTHS.forEach(function(m, i){
+      var r = RANGES[i];
+      var label = lang === "bn" ? m.bn + " (দিন " + toBn(r.start) + "–" + toBn(r.end) + ")"
+        : lang === "both" ? m.en + " · " + m.bn + " (" + r.start + "–" + r.end + ")"
+        : m.en + " (Days " + r.start + "–" + r.end + ")";
+      monthOpts += '<option value="' + i + '"' + (monthFilter === i ? " selected" : "") + ">" + label + "</option>";
+    });
+    els.monthFilter.innerHTML = monthOpts;
+    els.monthFilter.value = String(monthFilter);
+
+    /* Backup */
+    els.backupTitle.innerHTML = bi("Backup & restore", "ব্যাকআপ ও রিস্টোর");
+    els.backupHint.innerHTML = biInline(
+      "Progress saves automatically on this device. Export a JSON backup before switching phones.",
+      "অগ্রগতি এই ডিভাইসেই নিজে থেকে সেভ হয়। ফোন বদলানোর আগে JSON ব্যাকআপ নিন।");
+    els.btnExport.innerHTML = bi("⬇ Export JSON", "⬇ JSON এক্সপোর্ট");
+    els.btnImport.innerHTML = bi("⬆ Import JSON", "⬆ JSON ইমপোর্ট");
+    els.btnReset.innerHTML = bi("Reset progress", "সব রিসেট করুন");
+    els.footerLine.innerHTML =
+      (lang === "bn"
+        ? "দিন ১ = ১ টাকা, দিন ২ = ২ টাকা … দিন ৩৬৬ = ৩৬৬ টাকা — মোট " + numBn(TOTAL_TARGET) + " টাকা"
+        : "Day 1 = ৳1, Day 2 = ৳2, … Day 366 = ৳366 — total ৳" + grouped(TOTAL_TARGET) +
+          (lang === "both" ? '<span class="alt">মোট ' + numBn(TOTAL_TARGET) + " টাকা</span>" : ""));
+
+    /* Reset modal */
+    els.resetTitle.innerHTML = bi("Reset all progress?", "সব অগ্রগতি মুছে ফেলবেন?");
+    els.resetBody.innerHTML = bi(
+      "Every saved day will be cleared and the tracker starts again from Day 1. This cannot be undone — export a backup first if you might want it back.",
+      "সব সঞ্চয় করা দিন মুছে যাবে এবং ট্র্যাকার আবার দিন ১ থেকে শুরু হবে। এটি ফেরানো যাবে না — দরকার হলে আগে ব্যাকআপ নিন।");
+    els.resetCancel.innerHTML = bi("Cancel", "বাতিল");
+    els.resetConfirm.innerHTML = bi("Yes, reset", "হ্যাঁ, রিসেট করুন");
+    els.toastUndo.textContent = lang === "bn" ? "ফেরত নিন" : lang === "both" ? "Undo · ফেরত" : "Undo";
+  }
+
+  function paintAll(){
+    paintLabels();
+    paintDashboard();
+    paintMonthly();
+    paintAllCards();
+    applyFilters();
+  }
+
+  /* ---------- Toast ---------- */
+  var toastTimer = null, undoAction = null;
+  function toast(message, undoFn){
+    els.toastMsg.textContent = message;
+    undoAction = undoFn || null;
+    els.toastUndo.classList.toggle("show", !!undoFn);
+    els.toast.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, undoFn ? 5000 : 3200);
+  }
+  function hideToast(){
+    els.toast.classList.remove("show");
+    undoAction = null;
+  }
+  els.toastUndo.addEventListener("click", function(){
+    if (undoAction) undoAction();
+    hideToast();
+  });
+
+  /* ---------- Actions ---------- */
+  function refreshAfterChange(changedDay){
+    saveState();
+    paintLabels();      /* status counts */
+    paintDashboard();
+    paintMonthly();
+    if (changedDay) paintCard(changedDay); else paintAllCards();
+    applyFilters();
+  }
+
+  function toggleDay(day, announce){
+    var wasDone = completed.has(day);
+    if (wasDone) completed.delete(day); else completed.add(day);
+    refreshAfterChange(day);
+    if (announce){
+      toast(
+        wasDone
+          ? (lang === "bn" ? dayLabelPlain(day) + " বাকি হিসেবে রাখা হলো"
+             : dayLabelPlain(day) + " marked pending" + (lang === "both" ? " · বাকি" : ""))
+          : (lang === "bn" ? dayLabelPlain(day) + " — " + moneyPlain(day) + " সঞ্চয় হয়েছে ✓"
+             : dayLabelPlain(day) + " — " + moneyPlain(day) + " saved ✓"),
+        function(){ toggleDay(day, false); }
+      );
+    }
+  }
+
+  els.btnNext.addEventListener("click", function(){
+    var s = stats();
+    if (s.next === -1) return;
+    toggleDay(s.next, true);
+    var card = cards[s.next];
+    if (card && !card.classList.contains("hidden")){
+      card.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  });
+
+  els.btnToday.addEventListener("click", function(){
+    toggleDay(TODAY, true);
+  });
+
+  /* Language switcher */
+  document.querySelectorAll(".lang-switch button").forEach(function(b){
+    b.addEventListener("click", function(){
+      lang = b.dataset.lang;
+      saveState();
+      paintAll();
+    });
+  });
+
+  /* Monthly collapse */
+  els.monthlyToggle.addEventListener("click", function(){
+    var open = els.monthlyBlock.classList.toggle("open");
+    els.monthlyToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  /* Filters */
+  els.monthFilter.addEventListener("change", function(){
+    monthFilter = parseInt(els.monthFilter.value, 10);
+    applyFilters();
+  });
+  els.searchInput.addEventListener("input", function(){
+    searchText = els.searchInput.value;
+    applyFilters();
+  });
+  els.searchClear.addEventListener("click", function(){
+    searchText = "";
+    els.searchInput.value = "";
+    applyFilters();
+    els.searchInput.focus();
+  });
+
+  /* ---------- Export / Import / Reset ---------- */
+  els.btnExport.addEventListener("click", function(){
+    var s = stats();
+    var payload = {
+      app: "366-day-savings-tracker",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      totalTarget: TOTAL_TARGET,
+      totalSaved: s.saved,
+      daysCompleted: s.days,
+      completedDays: Array.from(completed).sort(function(a,b){return a-b;}),
+      language: lang
+    };
+    var stamp = new Date().toISOString().slice(0, 10);
+    var filename = "366-day-savings-backup-" + stamp + ".json";
+    var json = JSON.stringify(payload, null, 2);
+    /* Native Android wrapper: blob downloads do nothing in a plain WebView,
+       so hand the file to the native bridge (save + share sheet) instead. */
+    if (window.AndroidBridge && window.AndroidBridge.saveTextFile){
+      window.AndroidBridge.saveTextFile(filename, json);
+      toast(lang === "bn" ? "ব্যাকআপ সেভ হয়েছে ✓"
+        : "Backup saved ✓" + (lang === "both" ? " · ব্যাকআপ হয়েছে" : ""));
+      return;
+    }
+    var blob = new Blob([json], {type:"application/json"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    toast(lang === "bn" ? "ব্যাকআপ ডাউনলোড হয়েছে ✓"
+      : "Backup downloaded ✓" + (lang === "both" ? " · ব্যাকআপ হয়েছে" : ""));
+  });
+
+  els.btnImport.addEventListener("click", function(){
+    els.importFile.click();
+  });
+  els.importFile.addEventListener("change", function(){
+    var file = els.importFile.files && els.importFile.files[0];
+    els.importFile.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var data = JSON.parse(String(reader.result));
+        var list = null;
+        if (Array.isArray(data)) list = data;
+        else if (data && Array.isArray(data.completedDays)) list = data.completedDays;
+        else if (data && Array.isArray(data.completed)) list = data.completed;
+        else if (data && data.days && typeof data.days === "object"){
+          list = Object.keys(data.days).filter(function(k){ return data.days[k]; });
+        }
+        if (!list) throw new Error("unrecognised format");
+        var next = new Set();
+        list.forEach(function(d){
+          d = parseInt(d, 10);
+          if (d >= 1 && d <= TOTAL_DAYS) next.add(d);
+        });
+        var previous = new Set(completed);
+        completed = next;
+        if (data && (data.language === "both" || data.language === "en" || data.language === "bn")){
+          lang = data.language;
+        }
+        refreshAfterChange(0);
+        paintAll();
+        toast(
+          lang === "bn"
+            ? "ব্যাকআপ রিস্টোর হয়েছে — " + toBn(completed.size) + " দিন ✓"
+            : "Backup restored — " + completed.size + " days ✓" +
+              (lang === "both" ? " · " + toBn(completed.size) + " দিন" : ""),
+          function(){ completed = previous; refreshAfterChange(0); paintAll(); }
+        );
+      } catch(e){
+        toast(lang === "bn" ? "ফাইলটি পড়া যায়নি — সঠিক ব্যাকআপ JSON বেছে নিন"
+          : "Couldn't read that file — choose a valid backup JSON" +
+            (lang === "both" ? " · ফাইলটি পড়া যায়নি" : ""));
+      }
+    };
+    reader.onerror = function(){
+      toast(lang === "bn" ? "ফাইলটি পড়া যায়নি" : "Couldn't read that file");
+    };
+    reader.readAsText(file);
+  });
+
+  function openReset(){
+    els.resetOverlay.classList.add("show");
+    els.resetCancel.focus();
+  }
+  function closeReset(){
+    els.resetOverlay.classList.remove("show");
+  }
+  els.btnReset.addEventListener("click", openReset);
+  els.resetCancel.addEventListener("click", closeReset);
+  els.resetOverlay.addEventListener("click", function(e){
+    if (e.target === els.resetOverlay) closeReset();
+  });
+  els.resetConfirm.addEventListener("click", function(){
+    var previous = new Set(completed);
+    completed = new Set();
+    closeReset();
+    refreshAfterChange(0);
+    toast(
+      lang === "bn" ? "সব অগ্রগতি রিসেট হয়েছে" : "Progress reset" + (lang === "both" ? " · রিসেট হয়েছে" : ""),
+      previous.size ? function(){ completed = previous; refreshAfterChange(0); } : null
+    );
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ---------- Back button / Escape handling ----------
+     In a Capacitor wrap, the Android back button closes the modal,
+     collapses the monthly section, or clears filters before exiting. */
+  function handleBack(){
+    if (els.resetOverlay.classList.contains("show")){ closeReset(); return true; }
+    if (els.toast.classList.contains("show")){ hideToast(); return true; }
+    if (els.monthlyBlock.classList.contains("open")){
+      els.monthlyBlock.classList.remove("open");
+      els.monthlyToggle.setAttribute("aria-expanded", "false");
+      return true;
+    }
+    if (statusFilter !== "all" || monthFilter !== -1 || searchText){
+      statusFilter = "all"; monthFilter = -1; searchText = "";
+      els.searchInput.value = "";
+      paintLabels(); applyFilters();
+      return true;
+    }
+    return false;
+  }
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") handleBack();
+  });
+  document.addEventListener("backbutton", function(e){
+    if (handleBack()) e.preventDefault();
+  }, false);
+  try {
+    var Cap = window.Capacitor;
+    if (Cap && Cap.Plugins && Cap.Plugins.App && Cap.Plugins.App.addListener){
+      Cap.Plugins.App.addListener("backButton", function(){
+        if (!handleBack() && Cap.Plugins.App.exitApp) Cap.Plugins.App.exitApp();
+      });
+    }
+  } catch(e){ /* not running under Capacitor */ }
+
+  /* Native Android wrapper calls this on hardware/gesture back press;
+     returns true when the app handled it (modal/filter/etc.), false to exit. */
+  window.SavingsTrackerBack = handleBack;
+
+  /* ---------- Init ---------- */
+  loadState();
+  buildGrid();
+  paintAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Green coin with rising bars on transparent background (adaptive icon foreground). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M54,20a34,34 0,1 0,0.01 0z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M54,27a27,27 0,1 0,0.01 0z" />
+    <!-- rising savings bars -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,66v-8a2,2 0,0 1,2 -2h4a2,2 0,0 1,2 2v8a2,2 0,0 1,-2 2h-4a2,2 0,0 1,-2 -2z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,66V50a2,2 0,0 1,2 -2h4a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-4a2,2 0,0 1,-2 -2z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M62,66V42a2,2 0,0 1,2 -2h4a2,2 0,0 1,2 2v24a2,2 0,0 1,-2 2h-4a2,2 0,0 1,-2 -2z" />
+</vector>

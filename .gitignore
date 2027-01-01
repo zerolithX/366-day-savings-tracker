@@ -1,0 +1,18 @@
+# Signing keys and secrets - never commit
+*.keystore
+*.jks
+keystore.properties
+local.properties
+.env
+
+# Build output
+android/build/
+android/toolchain/
+*.apk
+*.aab
+*.idsig
+
+# OS / editor
+.DS_Store
+.idea/
+*.iml
